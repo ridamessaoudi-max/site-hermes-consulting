@@ -98,7 +98,9 @@ a.contact-line:hover { color: var(--hc-gold-ink); }
 
 /* Mobile */
 @media (max-width: 860px) {
-  nav a:not(.btn) { display: none; }
+  .brand { white-space: nowrap; font-size: 16px; gap: 8px; }
+  nav { gap: 12px; }
+  nav > a:not(.btn) { display: none; }
   .hero { padding: 56px 0 64px; }
   .hero-in { grid-template-columns: 1fr; gap: 28px; }
   .hero-logo { height: 120px; }
@@ -113,3 +115,10 @@ a.contact-line:hover { color: var(--hc-gold-ink); }
 .ref-what { margin-bottom: 10px !important; }
 .ref-what strong { color: var(--hc-navy); }
 .full.first { margin: 6px 0 4px; }
+
+/* Sélecteur de langue */
+.lang { display: inline-flex; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; overflow: hidden; font-size: 13px; font-weight: 600; }
+.lang a, .lang strong { padding: 5px 9px; line-height: 1; }
+.lang strong { background: rgba(191,154,95,.2); color: var(--hc-gold); }
+.lang a { color: #d9dee6; }
+.lang a:hover { color: #fff; background: rgba(255,255,255,.08); }
