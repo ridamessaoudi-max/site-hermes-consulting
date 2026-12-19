@@ -28,7 +28,10 @@
       <a href="#approach">Approach</a>
       <a href="#services">Services</a>
       <a href="#references">References</a>
-      <span class="lang" aria-label="Language"><a href="../" hreflang="fr" lang="fr" title="Version française">FR</a><strong aria-current="true">EN</strong></span>
+      <details class="lang">
+        <summary aria-label="Language: English. Change language"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-clip"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-clip)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg></summary>
+        <div class="lang-menu"><a href="../" hreflang="fr" lang="fr" title="Version française"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce1126" d="M2 0h1v2H2z"/></svg><span>FR</span></a></div>
+      </details>
       <a class="btn btn-gold btn-sm" href="#contact">Contact</a>
     </nav>
   </div>
@@ -197,6 +200,12 @@
       t.scrollIntoView({ behavior: "smooth" });
       history.replaceState(null, "", "#" + id);
     });
+  }
+  // Menu de langue : se ferme au clic en dehors ou avec Échap.
+  const lang = document.querySelector("details.lang");
+  if (lang) {
+    document.addEventListener("click", ev => { if (!lang.contains(ev.target)) lang.open = false; });
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape") lang.open = false; });
   }
 }
 </script>
