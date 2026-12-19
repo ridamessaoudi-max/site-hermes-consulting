@@ -181,6 +181,17 @@
     if (!el.classList.contains("btn")) el.textContent = a;
   }
   for (const el of document.querySelectorAll(".js-mail-text")) el.textContent = a;
+  // Liens internes : défilement direct vers la section, quel que soit l'hébergement de la page.
+  for (const l of document.querySelectorAll('a[href^="#"]')) {
+    l.addEventListener("click", ev => {
+      const id = l.getAttribute("href").slice(1);
+      const t = id === "top" ? document.body : document.getElementById(id);
+      if (!t) return;
+      ev.preventDefault();
+      t.scrollIntoView({ behavior: "smooth" });
+      history.replaceState(null, "", "#" + id);
+    });
+  }
 }
 </script>
 </body>
